@@ -1,90 +1,87 @@
-📚 Biblioteca com Testes Automatizados em JavaScript
+# 📚 Sistema de Biblioteca Online
 
-Este repositório é um exemplo prático e educativo de como implementar testes automatizados em JavaScript usando Jest.
-O projeto demonstra uma aplicação simples de gerenciamento de empréstimo de livros, servindo como base para aprender conceitos de testes unitários, integração e end-to-end.
+Este é um projeto acadêmico simples que simula um **sistema de biblioteca**, permitindo gerenciar **livros** e **usuários**.  
 
-🚀 Funcionalidades
+O foco é demonstrar o uso de **testes automatizados** (Unitários e de Integração) utilizando apenas **Node.js puro**, sem frameworks de teste (como Jest ou Mocha).  
 
-Cadastro de livros e usuários
+---
 
-Empréstimo de livros com controle de limite (máximo 3 por usuário)
+## 🚀 Funcionalidades
 
-Devolução de livros
+- **Classe Livro**
+  - Criar livros com título e status de disponibilidade.  
+  - Emprestar e devolver livros.  
+  - Impede emprestar um livro já emprestado.  
 
-Validações de disponibilidade e regras de negócio
+- **Classe Usuário**
+  - Criar usuários com nome e lista de livros emprestados.  
+  - Emprestar até **3 livros por usuário**.  
+  - Impede pegar livros indisponíveis.  
+  - Permite devolver livros específicos.  
 
-O foco não é a complexidade da aplicação, mas sim as boas práticas de testes.
+---
 
-🛠️ Tecnologias Utilizadas
+## 📂 Estrutura do Projeto
 
-Node.js – Ambiente de execução JavaScript
+📦 bibliotecaTestesSoftware
+┣ 📂 src
+┃ ┣ 📜 livro.js
+┃ ┗ 📜 usuario.js
+┣ 📂 tests
+┃ ┣ 📜 livro.test.js
+┃ ┗ 📜 usuario.test.js
+┣ 📜 package.json
+┗ 📜 README.md
 
-Jest – Framework de testes para JavaScript
+yaml
+Copiar código
 
-Babel – Transpilador para compatibilidade ES6+
+---
 
-JavaScript ES6+ – Versão moderna da linguagem
+## 🛠️ Pré-requisitos
 
-🧪 Estrutura de Testes
+- **Node.js** instalado (versão 18 ou superior recomendada).  
+- Nenhuma dependência externa é necessária.  
 
-O projeto inclui diferentes níveis de testes:
+---
 
-Tipo de Teste	Descrição
-Unitário	Verifica o comportamento de cada classe isoladamente (Livro, Usuario, Biblioteca).
-Integração	Garante que os módulos funcionem corretamente quando combinados.
-End-to-End (E2E)	Simula fluxos completos do sistema, como cadastro, empréstimo e devolução.
-📂 Estrutura do Projeto
-├── src/                 # Código-fonte da aplicação
-│   ├── livro.js
-│   ├── usuario.js
-│   └── biblioteca.js
-├── tests/
-│   ├── unit/           # Testes unitários
-│   ├── integration/    # Testes de integração
-│   └── e2e/            # Testes end-to-end
-├── .babelrc            # Configuração do Babel
-├── .gitignore          # Arquivos e pastas ignorados pelo Git
-├── package.json        # Configurações e scripts do projeto
-└── README.md           # Documentação
+## ▶️ Como rodar o projeto
 
-⚡ Como Executar
-1️⃣ Pré-requisitos
+1. Clone este repositório:
+   ```sh
+   git clone https://github.com/seuusuario/bibliotecaTestesSoftware.git
+   cd bibliotecaTestesSoftware
+Execute os arquivos de teste diretamente com Node:
 
-Node.js
- instalado (versão LTS recomendada)
+sh
+Copiar código
+node tests/livro.test.js
+node tests/usuario.test.js
+O console mostrará o resultado de cada teste:
 
-2️⃣ Instalação
-git clone <URL_DO_REPOSITORIO>
-cd nome-do-projeto
-npm install
+python-repl
+Copiar código
+✅ deve criar um livro com título e como disponível true
+✅ retorna indisponível após emprestar
+❌ deve lançar erro ao emprestar livro indisponível
+...
+🧪 Sobre os Testes
+Os testes foram escritos sem frameworks.
 
+Cada teste usa console.assert e exibe ✅ (sucesso) ou ❌ (falha) no terminal.
 
-Rodar um teste específico:
+Estão divididos em dois arquivos:
 
-npm test -- caminho/do/arquivo.test.js
+livro.test.js → valida a classe Livro
 
-⚙️ Configuração do Babel (.babelrc)
+usuario.test.js → valida a classe Usuário
 
-Exemplo de configuração mínima para transpilar código ES6+:
+📌 Melhorias Futuras
+Implementar uma interface de linha de comando (CLI) para interação com usuários e livros.
 
-{
-  "presets": ["@babel/preset-env"]
-}
+Adicionar persistência de dados (JSON ou banco de dados).
 
-🧹 Arquivos Ignorados (.gitignore)
+Migrar os testes para Jest ou Mocha para relatórios mais completos.
 
-Exemplo de itens ignorados:
-
-node_modules/
-coverage/
-.env
-
-💡 Sugestões de Uso
-
-Este repositório pode servir como base de estudo para:
-
-Boas práticas de testes em JavaScript
-
-Estrutura de pastas e organização de código
-
-Integração com ferramentas de CI/CD para testes automatizados
+👨‍💻 Autor
+Projeto desenvolvido por Kristen como prática de Testes de Software em um sistema simples de Biblioteca Online.
